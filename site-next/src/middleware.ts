@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isProbePath } from "@/lib/probePaths";
 import { redirectFor } from "@/lib/redirectTable";
+import { UNDER_CONSTRUCTION, UNDER_CONSTRUCTION_HTML } from "@/lib/under-construction";
 
 const SITE_URL = process.env.SITE_URL || "https://ooxlimited.com";
 const ROBOTS_TXT = `User-agent: *
@@ -25,6 +26,19 @@ export function middleware(req: NextRequest) {
   // wp-admin / wp-login -> the new admin
   if (/^\/wp-(admin|login\.php)/.test(pathname)) {
     return NextResponse.redirect(new URL("/admin/login/", req.url), 308);
+  }
+
+  // Holding page. 503 + Retry-After tells crawlers the outage is temporary.
+  // /admin stays reachable so content can still be edited.
+  if (UNDER_CONSTRUCTION && !/^\/admin(\/|$)/.test(pathname)) {
+    return new NextResponse(UNDER_CONSTRUCTION_HTML, {
+      status: 503,
+      headers: {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "retry-after": "86400",
+      },
+    });
   }
 
   // Legacy Yoast sitemaps -> the Next sitemap

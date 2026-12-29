@@ -200,6 +200,7 @@ jobs:
       # review host sits behind nginx basic auth, so a public curl returns 401,
       # would fail this step, trip the rollback, and then fail again with "no
       # previous release" on a first deploy. It also tests the app, not the proxy.
+      # /admin/login/ rather than /, which answers 503 while under construction.
       - name: Health check
         id: healthcheck
         run: |
@@ -209,7 +210,7 @@ jobs:
           sleep 3
           ssh $SSH_OPTS "$REMOTE" \
             "curl --fail --silent --show-error --retry 5 --retry-delay 2 --retry-all-errors \
-               -o /dev/null http://127.0.0.1:$APP_PORT/"
+               -o /dev/null http://127.0.0.1:$APP_PORT/admin/login/"
 
       - name: Rollback
         if: failure() && steps.healthcheck.outcome == 'failure'
