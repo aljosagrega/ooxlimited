@@ -66,8 +66,14 @@ export function saveAuthors(rows: Author[]): void {
 
 /* ---------------------------------------------------------------- team ---- */
 
+// Production keeps a separate CMS roster across releases. Apply removals at
+// the public read boundary without replacing newer entries or admin history.
+const retiredProfiles = new Set(["srdan-radujko", "ozren-kolaic"]);
+
 export function getTeam(): TeamMember[] {
-  return readArray<TeamMember>("team").sort((a, b) => a.ord - b.ord);
+  return readArray<TeamMember>("team")
+    .filter((member) => !retiredProfiles.has(member.slug))
+    .sort((a, b) => a.ord - b.ord);
 }
 export function getTeamMember(slug: string): TeamMember | null {
   return getTeam().find((t) => t.slug === slug) ?? null;

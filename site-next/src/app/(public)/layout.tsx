@@ -13,7 +13,7 @@ import { SITE_URL } from "@/lib/siteUrl";
 import { organizationJsonLd, websiteJsonLd, renderJsonLd } from "@/lib/jsonLd";
 import ExtraScripts from "@/components/ExtraScripts";
 import CookieConsent from "@/components/CookieConsent";
-import Navigation, { Logo } from "@/components/arcade/Navigation";
+import Navigation, { Logo, MenuLinks } from "@/components/arcade/Navigation";
 
 const settings = getSiteSettings();
 
@@ -68,11 +68,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
                 </address>
               </div>
               <div>
-                {items.map((i) => (
-                  <Link key={i.url} href={i.url}>
-                    {i.label}
-                  </Link>
-                ))}
+                <MenuLinks items={items} />
               </div>
               <div>
                 <Link href="/contact-us/">Contact us</Link>

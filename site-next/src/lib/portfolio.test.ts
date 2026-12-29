@@ -1,4 +1,5 @@
-import { getAllPosts } from "./content";
+import { getAllPosts, getTeam, getTeamMember } from "./content";
+import sitemap from "../app/sitemap";
 import { BLOG_PAGE_SIZE } from "./blogRender";
 import { archiveUrl } from "./archive";
 import { SITE_URL, canonicalUrl } from "./siteUrl";
@@ -26,6 +27,20 @@ test("deployment refreshes only untouched CMS copy and leaves saved records inta
     const custom = { ...row, metaTitle: "My custom title", noindex: true };
     assert.deepEqual(siteCopy(custom), { ...seed, metaTitle: custom.metaTitle, noindex: true });
     assert.deepEqual(row, { ...seed, ...old });
+  }
+});
+
+test("retired profiles stay off the public roster, profile pages, structured data and sitemap", () => {
+  const index = sitemap().map((item) => item.url);
+  const roster = JSON.stringify(pageJsonLd("/game-development-team/"));
+  for (const slug of ["srdan-radujko", "ozren-kolaic"]) {
+    assert.equal(getTeamMember(slug), null);
+    assert.ok(!index.includes(SITE_URL + "/team/" + slug + "/"));
+    assert.ok(!roster.includes(slug));
+  }
+  for (const { slug } of getTeam()) {
+    assert.ok(index.includes(SITE_URL + "/team/" + slug + "/"));
+    assert.ok(roster.includes("/team/" + slug + "/"));
   }
 });
 

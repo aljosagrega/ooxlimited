@@ -126,7 +126,7 @@ export default function Games() {
                 src={"/arcade/games/" + item.id + ".webp"}
                 width="384"
                 height="384"
-                loading={i < 6 ? "eager" : "lazy"}
+                loading={i < 7 ? "eager" : "lazy"}
                 alt=""
               />
               <span>{item.title}</span>

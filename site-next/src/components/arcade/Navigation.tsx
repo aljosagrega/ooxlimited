@@ -14,8 +14,33 @@ export function Logo() {
   );
 }
 
-export default function Navigation({ items }: { items: { url: string; label: string }[] }) {
+type MenuProps = { items: { url: string; label: string }[] };
+
+export function MenuLinks({ items }: MenuProps) {
   const path = usePathname();
+  return items.map(({ url, label }) => {
+    // Native fragment links scroll again even when the URL already ends in
+    // #games. The app router can treat that repeat click as a no-op.
+    if (path === "/" && url === "/#games") {
+      return (
+        <a key={url} href="#games">
+          {label}
+        </a>
+      );
+    }
+    const active =
+      url === path ||
+      (url === "/services/" && path.startsWith("/service/")) ||
+      (url === "/game-development-team/" && path.startsWith("/team/"));
+    return (
+      <Link key={url} href={url} aria-current={active ? "page" : undefined}>
+        {label}
+      </Link>
+    );
+  });
+}
+
+export default function Navigation({ items }: MenuProps) {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   return (
@@ -39,17 +64,7 @@ export default function Navigation({ items }: { items: { url: string; label: str
       >
         <Logo />
         <nav id="main-menu" aria-label="Main" className={open ? "is-open" : undefined}>
-          {items.map(({ url, label }) => {
-            const active =
-              url === path ||
-              (url === "/services/" && path.startsWith("/service/")) ||
-              (url === "/game-development-team/" && path.startsWith("/team/"));
-            return (
-              <Link key={url} href={url} aria-current={active ? "page" : undefined}>
-                {label}
-              </Link>
-            );
-          })}
+          <MenuLinks items={items} />
         </nav>
         <Link className="btn contact" href="/contact-us/">
           Get in touch <ArrowUpRight size={20} />
