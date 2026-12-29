@@ -1,9 +1,18 @@
+import { normalize, redirectFor } from "./redirectTable";
+
 /**
  * Site-wide "under construction" switch. While true, the middleware answers every
- * public URL with the holding page below; /admin and /api keep working.
- * To reopen the site: set to false and deploy.
+ * public URL with the holding page below, except those in OPEN_PATHS; /admin and
+ * /api keep working. To reopen the site: set to false and deploy.
  */
 export const UNDER_CONSTRUCTION = true;
+
+/** Served even while under construction: app stores and ad networks fetch these. */
+const OPEN_PATHS = new Set(["/privacy/", "/terms-of-service/", "/app-ads.txt"]);
+
+/** True for an open path, or an old URL that redirects to one (/privacy-policy/). */
+export const isOpenPath = (pathname: string): boolean =>
+  OPEN_PATHS.has(redirectFor(pathname)?.to ?? normalize(pathname));
 
 export const UNDER_CONSTRUCTION_HTML = `<!DOCTYPE html>
 <html lang="en">
