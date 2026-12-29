@@ -1,5 +1,5 @@
 // Prepare the most frequently viewed artwork before Next starts. The original
-// WebP files stay available to other browsers, link previews and the photo viewer.
+// WebP files stay available to other browsers and link previews.
 import { mkdir, readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
@@ -31,5 +31,3 @@ for (const file of await readdir(path.join(root, "studio"))) {
   if (!/^(team-|post-)\S+\.webp$/.test(file)) continue;
   await encode("studio/" + path.parse(file).name, file.startsWith("team-") ? 420 : 680, 60);
 }
-await encode("studio/anniversary-2026", 864, 62, "-mobile");
-await encode("studio/anniversary-2026", 1536, 64);

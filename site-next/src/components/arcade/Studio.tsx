@@ -8,7 +8,6 @@ import { copyFor, serviceCopy, textContent } from "@/lib/studioContent";
 import Artwork from "./Artwork";
 import type { Service, TeamMember } from "@/lib/types";
 import { ContactCallout, Platforms } from "./Home";
-import AnniversaryPhoto from "./AnniversaryPhoto";
 import { ServiceBanner, ServiceLinks } from "./ServiceArt";
 import Enquiry from "./Enquiry";
 
@@ -102,7 +101,6 @@ export function About() {
           ))}
         </div>
       </section>
-      <AnniversaryPhoto />
       <section className="wrap prose">
         <h2>{copy(5)}</h2>
         <Details rows={[6, 8, 10, 12].map((n) => ({ question: copy(n), answer: copy(n + 1) }))} />

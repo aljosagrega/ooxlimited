@@ -69,7 +69,6 @@ test("the studio, blog, missing level and Coin Rush artwork is packaged with the
   for (const name of ["about", "crew", "journal", "lost", "pug", "rush", "cover"]) {
     assert.ok(existsSync("public/arcade/" + name + ".webp"));
   }
-  assert.ok(existsSync("public/arcade/studio/anniversary-2026.webp"));
 });
 
 test("the editable studio timeline includes the fifth anniversary in 2026", () => {
