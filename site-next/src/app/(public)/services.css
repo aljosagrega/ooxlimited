@@ -1,0 +1,214 @@
+.service-banner {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 80% 65%, #c07aff, transparent 51%),
+    linear-gradient(150deg, #421096, #7221da 68%, #973fff);
+}
+.service-banner::after {
+  content: "";
+  position: absolute;
+  inset: auto -1% -2px;
+  height: clamp(22px, 2.8vw, 64px);
+  clip-path: ellipse(55% 97% at 50% 100%);
+  background: var(--ink);
+}
+.service-banner .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 46%;
+  align-items: center;
+  gap: 5%;
+  padding-block: clamp(42px, 5vw, 80px) clamp(76px, 8vw, 126px);
+}
+.service-lead .plain {
+  margin: -10px 0 18px;
+}
+.service-lead h1 {
+  font-size: min(5.45vw, 83px);
+  line-height: 0.98;
+  text-shadow: 0 0.065em #361061;
+  text-wrap: initial;
+}
+.service-lead h1 span {
+  color: var(--yellow);
+  display: block;
+  text-shadow:
+    0 0.04em #e78a0b,
+    0 0.094em #371068;
+}
+.service-lead p {
+  margin: 26px 0;
+  max-width: 47ch;
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.45;
+  font-weight: 750;
+  text-wrap: pretty;
+}
+.service-body {
+  margin-top: clamp(45px, 5vw, 80px);
+  display: grid;
+  grid-template-columns: minmax(0, 790px) min(28%, 350px);
+  gap: 7%;
+  justify-content: space-between;
+  align-items: start;
+}
+.service-body .prose > :first-child {
+  margin-top: 0;
+}
+.service-list {
+  display: grid;
+  margin-top: 30px;
+  gap: 30px;
+}
+.service-list img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 4px #090322;
+}
+.service-list h3 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+.service-list svg {
+  color: var(--yellow);
+}
+.related-services h2 {
+  font-size: clamp(28px, 2.5vw, 38px);
+}
+.related-services h3 {
+  font-size: clamp(18px, 1.55vw, 23px);
+  margin-top: 16px;
+}
+@media (min-width: 901px) and (min-height: 820px) {
+  .related-services {
+    position: sticky;
+    top: 36px;
+  }
+}
+.service-directory .service-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 5%;
+}
+.service-directory a {
+  display: grid;
+  grid-template-columns: 37% 1fr;
+  align-items: center;
+  gap: 5%;
+  padding-block: 28px;
+  border-top: 1px solid var(--line);
+}
+.service-directory p {
+  font-size: 16px;
+  line-height: 1.45;
+}
+.callout.with-art {
+  display: grid;
+  grid-template-columns: 27% 1fr auto;
+  overflow: hidden;
+  padding: 0 4% 0 0;
+  gap: 3%;
+}
+.with-art > img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(to right, black 78%, transparent);
+}
+.with-art > div {
+  padding-block: 38px;
+}
+.with-art h2 {
+  font-size: clamp(32px, 3.2vw, 49px);
+}
+@media (max-width: 1060px) {
+  .service-directory .service-list {
+    grid-template-columns: 1fr;
+  }
+  .service-directory a {
+    grid-template-columns: 28% 1fr;
+  }
+  .callout.with-art {
+    grid-template-columns: 40% auto;
+    gap: 0 4%;
+    justify-content: start;
+    justify-items: start;
+  }
+  .with-art > img {
+    grid-row: span 2;
+  }
+  .with-art > div {
+    padding-block: 32px 20px;
+    align-self: end;
+  }
+  .with-art .btn {
+    align-self: start;
+    margin-bottom: 40px;
+  }
+}
+@media (max-width: 900px) {
+  .service-body {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .related-services .service-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5%;
+  }
+}
+@media (max-width: 760px) {
+  .service-banner .wrap {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-block: 32px 68px;
+    gap: 46px;
+  }
+  .service-lead h1 {
+    font-size: min(11.8vw, 72px);
+  }
+  .service-lead p {
+    margin: 22px auto;
+  }
+  .service-banner .art-print {
+    width: min(92%, 470px);
+    margin-inline: auto;
+  }
+  .service-directory a {
+    grid-template-columns: 33% 1fr;
+  }
+}
+@media (max-width: 620px) {
+  .service-directory a {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .service-list img {
+    border-radius: 15px;
+  }
+  .related-services h3 {
+    font-size: 16px;
+    gap: 3px;
+    align-items: start;
+  }
+  .related-services svg {
+    width: 16px;
+  }
+  .callout.with-art {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    padding: 0;
+  }
+  .with-art > img {
+    height: auto;
+    mask-image: linear-gradient(black 76%, transparent);
+  }
+  .with-art > div {
+    padding: 8px 22px 22px;
+  }
+  .with-art .btn {
+    align-self: center;
+    margin-bottom: 36px;
+  }
+}

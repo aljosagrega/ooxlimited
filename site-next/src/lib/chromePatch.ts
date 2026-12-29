@@ -88,8 +88,12 @@ export function applyChromePatch(bodyHtml: string): string {
     );
   }
 
-  // NOTE: footer contact email is left as frozen — the studio's footer address
-  // (admin@ooxcit.com) differs from the form recipient and isn't an admin field.
+  // Legacy templates still contain the original WordPress contact address.
+  $('a[href^="mailto:"]').each((_, link) => {
+    const anchor = $(link);
+    anchor.attr("href", "mailto:" + settings.contactEmail);
+    if (anchor.text().includes("@")) anchor.text(settings.contactEmail);
+  });
 
   return $.html();
 }

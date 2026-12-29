@@ -1,0 +1,58 @@
+{
+  "home": {
+    "metaTitle": "Game Prototyping & Mobile Game Development Studio",
+    "metaDescription": "OOX Limited is a game prototyping studio that builds playable prototypes in 2–6 weeks. We help studios, startups and investors validate ideas before full development. Get in touch."
+  },
+  "services": {
+    "metaTitle": "Game Development Services | Mobile Games & Apps",
+    "metaDescription": "Explore OOX Limited game development services including game prototyping, mobile game and app development, game art and VFX."
+  },
+  "game-development-team": {
+    "metaTitle": "Game Development Team: Building Great Games Together",
+    "metaDescription": "Meet our game development team. Designers, developers, and artists building mobile games, apps, and prototypes from concept to production."
+  },
+  "about-us": {
+    "metaTitle": "About Oox Limited | Game & App Development Studio",
+    "metaDescription": "Learn how Oox Limited helps teams build better games and apps through structured discovery, prototyping, and reliable full-cycle development."
+  },
+  "blog": {
+    "metaTitle": "Game & App Development Blog | Prototyping & Product Insights",
+    "metaDescription": "Insights on game and app development, rapid prototyping, Unity, and UX/UI design. Learn how to design, test, and scale interactive products."
+  },
+  "real-time-vfx": {
+    "metaTitle": "Real-Time VFX Services | Mobile & Interactive Visual Effects"
+  },
+  "game-video-ads": {
+    "title": "Game Video ads",
+    "metaTitle": "Game Video Ads Services | Mobile Game Ads & Creatives"
+  },
+  "rapid-prototyping": {
+    "metaTitle": "Rapid Prototyping Services | Mobile Prototype Development",
+    "metaDescription": "Game prototyping services for studios, startups and investors. We build playable prototypes in 2–6 weeks to validate ideas, test mechanics and reduce development risk."
+  },
+  "mobile-game-development": {
+    "metaTitle": "Mobile Game Development Company | Mobile Game Development",
+    "metaDescription": "Mobile game development company specializing in iOS and Android games. We build scalable, high-quality mobile games."
+  },
+  "co-development": {
+    "title": "Co development",
+    "metaTitle": "Co-Development Services for Games | Game Development Partner"
+  },
+  "full-cycle-development": {
+    "title": "Full Cycle Development"
+  },
+  "art-design-art-direction": {
+    "title": "Art Design & direction"
+  },
+  "app-development": {
+    "metaTitle": "Mobile App Development Company | Custom App Development"
+  },
+  "platform-porting": {
+    "metaTitle": "Platform Porting Services | Mobile & Cross-Platform Adaptation"
+  },
+  "animation-3d-modeling": {
+    "title": "Animation & 3D modeling",
+    "excerpt": "High-quality visual effects that enhance gameplay clarity, feedback, and overall player experience.",
+    "metaTitle": "Animation & 3D Modeling Services | Game Assets & Mobile 3D Art"
+  }
+}

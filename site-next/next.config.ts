@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   output: "standalone",
   outputFileTracingRoot: path.resolve(__dirname),
   poweredByHeader: false,
+  devIndicators: false,
   // Gzip the proxied HTML on the Node side — the frozen Elementor pages are
   // 100-400 KB of markup uncompressed. nginx doesn't gzip proxied responses
   // unless `gzip_proxied` is set (see DEPLOYMENT.md §5); this is the safety net

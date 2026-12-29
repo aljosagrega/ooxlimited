@@ -13,10 +13,46 @@ export interface PagemapEntry {
 
 const PAGEMAP_DIR = path.join(process.cwd(), "src/data/pagemaps");
 
+// Match the new public templates to the original editable fields. Keep their
+// identifiers stable so existing CMS edits survive the redesign.
+const marketingFields: Record<string, number[]> = {
+  home: [11,37,38,39,40,41,42,43,44,45,73],
+  "contact-us": [3,4],
+  "game-development-team": [3],
+  services: [3],
+  "about-us": [1,3,4,5,6,7,8,9,10,11,12,13,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34],
+};
+
+const homeFields: PagemapEntry[] = [
+  { id: "e205", kind: "text", group: "Studio homepage", label: "Welcome message", value: "The pug’s got the shades. The duck’s got a plan. All we need is you." },
+  { id: "e206", kind: "text", group: "Studio homepage", label: "Coin hunt invitation", value: "Your first quest? Find all 3 coins!" },
+  { id: "e201", kind: "text", group: "Studio homepage", label: "Mobile games intro", value: "From the first tap to the final build, we design for touch and test on iOS and Android." },
+  { id: "e202", kind: "text", group: "Studio homepage", label: "HTML5 games intro", value: "Browser games that load from a link and work across phones, tablets and desktops." },
+  { id: "e203", kind: "text", group: "Studio homepage", label: "Roblox games intro", value: "Multiplayer worlds with challenges, progression and reasons to play together." },
+  { id: "e204", kind: "text", group: "Studio homepage", label: "From idea to playable", value: "OOX Limited builds mobile, HTML5 and Roblox games for studios, startups and investors. We turn ideas into playable prototypes in 2–6 weeks. Here’s how a three-week prototype comes together." },
+];
+
+const anniversaryFields: PagemapEntry[] = [
+  { id: "e201", kind: "text", group: "Our story", label: "Anniversary year", value: "2026" },
+  { id: "e202", kind: "text", group: "Our story", label: "Anniversary heading", value: "Level 5 Unlocked" },
+  {
+    id: "e203",
+    kind: "text",
+    group: "Our story",
+    label: "Anniversary milestone",
+    value: "We celebrated our fifth anniversary as a game studio. Our team built more games than in 2025, brought our titles to new marketplaces and formed new partnerships in Asia. We’re also creating more experiences for players on Roblox.",
+  },
+];
+
 export function getPagemap(routeKey: string): PagemapEntry[] {
   try {
     const raw = fs.readFileSync(path.join(PAGEMAP_DIR, `${routeKey}.json`), "utf-8");
-    return (JSON.parse(raw).entries ?? []) as PagemapEntry[];
+    const entries = (JSON.parse(raw).entries ?? []) as PagemapEntry[];
+    const visible = marketingFields[routeKey];
+    if (!visible) return entries;
+    const kept = entries.filter(e => visible.includes(Number(e.id.slice(1))));
+    if (routeKey === "about-us") return [...kept, ...anniversaryFields];
+    return routeKey === "home" ? [...homeFields, ...kept] : kept;
   } catch {
     return [];
   }

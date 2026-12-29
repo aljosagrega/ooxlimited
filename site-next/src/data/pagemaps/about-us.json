@@ -17,16 +17,16 @@
     {
       "id": "e3",
       "kind": "html",
-      "label": "P: “OOX Limited is a game and app prototyping and development s…”",
-      "group": "A Game & App Prototyping Studio for Fas…",
-      "value": "OOX Limited is a game and app prototyping and development studio specializing in rapid prototyping, mobile game development, and full-cycle production. We help studios, startups, and product teams turn ideas into playable prototypes and scalable products.<br><br>We build playable prototypes in weeks, helping teams test ideas before committing to full production."
+      "label": "Studio introduction",
+      "group": "About OOX Limited",
+      "value": "We make mobile, HTML5 and Roblox games. We also work with studios and startups to take games and apps from the first prototype to launch."
     },
     {
       "id": "e4",
       "kind": "text",
-      "label": "P: “Our work combines design, engineering, and production into …”",
-      "group": "A Game & App Prototyping Studio for Fas…",
-      "value": "Our work combines design, engineering, and production into one streamlined process. We focus on building strong foundations early, so teams can validate ideas, reduce risk, and move forward with clear product direction. From the first playable prototype to long-term development, we build products that are ready for real users."
+      "label": "Our story introduction",
+      "group": "Our story",
+      "value": "Our first mobile game took 18 months to build. It taught us how much we could learn from watching someone play for just a few minutes. Today, our designers, artists and developers put a playable prototype in players’ hands within weeks."
     },
     {
       "id": "e5",

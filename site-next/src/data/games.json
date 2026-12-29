@@ -1,0 +1,272 @@
+[
+  {
+    "id": "puggunner",
+    "title": "Pug Gunner: Idle Shooter",
+    "category": "Action",
+    "description": "One tiny pug. One giant gun. Zero mercy for the AI that took over!",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.puggunner",
+    "width": 900,
+    "height": 506
+  },
+  {
+    "id": "sproutsplit",
+    "title": "Sprout Split",
+    "category": "Casual",
+    "description": "Cut the wasteland, free the animals and bring a lost island back to life.",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.sproutsplit",
+    "width": 405,
+    "height": 720
+  },
+  {
+    "id": "trenchlinemerge",
+    "title": "Trenchline Merge",
+    "category": "Strategy",
+    "description": "Merge WW1 soldiers, dig your trench and hold the wall, wave after wave!",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.trenchlinemerge",
+    "width": 360,
+    "height": 720
+  },
+  {
+    "id": "raccoonrampage",
+    "title": "Raccoon Rampage: Idle Shooter",
+    "category": "Action",
+    "description": "Arm your raccoon squad, smash giant trash balls and merge guns into monsters!",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.raccoonrampage",
+    "width": 405,
+    "height": 720
+  },
+  {
+    "id": "mmastarmanager",
+    "title": "Heavy Hitter: Idle MMA Manager",
+    "category": "Simulation",
+    "description": "Build a fight gym, sign MMA and boxing stars and train champions in this tycoon!",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.mmastarmanager",
+    "width": 405,
+    "height": 720
+  },
+  {
+    "id": "duckgunner",
+    "title": "Duck Gunner: Idle Shooter",
+    "category": "Action",
+    "description": "Tiny ducks, big guns! Blast the forest, merge weapons, defeat giant tree bosses.",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.duckgunner",
+    "width": 900,
+    "height": 506
+  },
+  {
+    "id": "dirtcrew",
+    "title": "Dirt Crew: Excavator & Loader",
+    "category": "Simulation",
+    "description": "Scoop, push and dump real physics dirt with a loader, dozer, excavator and truck",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.dirtcrew",
+    "width": 900,
+    "height": 506
+  },
+  {
+    "id": "greenshifttycoon",
+    "title": "Greenshift: Idle Planet Tycoon",
+    "category": "Idle",
+    "description": "Terraform a dead planet tile by tile. Build, connect roads and earn offline.",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.greenshifttycoon",
+    "width": 405,
+    "height": 720
+  },
+  {
+    "id": "boxfall",
+    "title": "Boxfall: Bounce & Break",
+    "category": "Casual",
+    "description": "Aim, bounce your balls off the walls and smash the boxes before they stack up!",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.boxfall",
+    "width": 405,
+    "height": 720
+  },
+  {
+    "id": "squishy",
+    "title": "Squishy Bath Party",
+    "category": "Casual",
+    "description": "Wash, squish and collect adorable soft toys that react to every touch.",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.squishy",
+    "width": 405,
+    "height": 720
+  },
+  {
+    "id": "overthetop",
+    "title": "Over the Top: Army Draft",
+    "category": "Strategy",
+    "description": "Pick cards, build your WW1 army and watch it charge. Outdraft your rival!",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.overthetop",
+    "width": 405,
+    "height": 720
+  },
+  {
+    "id": "idleasteroidminer",
+    "title": "Idle Asteroid Miner",
+    "category": "Idle",
+    "description": "Build a ring of mining drones, merge them up and crack asteroids for Ore.",
+    "url": "https://play.google.com/store/apps/details?id=com.OOXLimited.IdleAsteroidMiner",
+    "width": 405,
+    "height": 720
+  },
+  {
+    "id": "idlewar",
+    "title": "Idle War: Crownfall",
+    "category": "Strategy",
+    "description": "Raise an army, break crates, beat orcs and build your camp in idle strategy.",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.idlewar",
+    "width": 360,
+    "height": 720
+  },
+  {
+    "id": "victorylap",
+    "title": "Victory Lap: Racing Manager",
+    "category": "Simulation",
+    "description": "Build your racing team, sign star drivers and race your way to the top league!",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.victorylap",
+    "width": 405,
+    "height": 720
+  },
+  {
+    "id": "idleraft",
+    "title": "Idle Raft: Ocean Tycoon",
+    "category": "Idle",
+    "description": "Idle raft tycoon! Build your floating shop, serve swimmers & earn ocean cash.",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.idleraft",
+    "width": 405,
+    "height": 720
+  },
+  {
+    "id": "idletrain",
+    "title": "Idle Train",
+    "category": "Idle",
+    "description": "Build rail lines, haul cargo and grow your train empire, even offline!",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.idletrain",
+    "width": 405,
+    "height": 720
+  },
+  {
+    "id": "trenchwar",
+    "title": "Trench War: WW1 Strategy Game",
+    "category": "Strategy",
+    "description": "WW1 strategy game: hold the trenches, call artillery, lead a WW1 RTS army!",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.trenchwar",
+    "width": 405,
+    "height": 720
+  },
+  {
+    "id": "idlefarm",
+    "title": "Idle Farm",
+    "category": "Idle",
+    "description": "Ready to build your own farming empire?",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.idlefarm",
+    "width": 405,
+    "height": 720
+  },
+  {
+    "id": "idlerace",
+    "title": "Idle Race",
+    "category": "Idle",
+    "description": "Build your racing business! Upgrade, automate races and unlock new stadiums.",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.idlerace",
+    "width": 405,
+    "height": 720
+  },
+  {
+    "id": "idletycoon",
+    "title": "Idle Miner Inc: Venture shop",
+    "category": "Idle",
+    "description": "Idle mining tycoon & clicker! Mine gold, tap & build your money empire.",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.idletycoon",
+    "width": 405,
+    "height": 720
+  },
+  {
+    "id": "pointandcat",
+    "title": "Point and Cat: 3D",
+    "category": "Casual",
+    "description": "Find hidden cats in 3D rooms! Rotate, explore & discover them all!",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.pointandcat",
+    "width": 405,
+    "height": 720
+  },
+  {
+    "id": "dynamitepush",
+    "title": "Dynamite Push",
+    "category": "Action",
+    "description": "Push your rival using mobs, gates, and spells in this quick cannon battle game!",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.dynamitepush",
+    "width": 405,
+    "height": 720
+  },
+  {
+    "id": "mazefight",
+    "title": "Bumpington",
+    "category": "Action",
+    "description": "Bounce soldiers through bumpers in a maze to power up and auto-battle!",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.mazefight",
+    "width": 405,
+    "height": 720
+  },
+  {
+    "id": "fusionbrawl",
+    "title": "Fusion Brawl",
+    "category": "Action",
+    "description": "Merge, evolve, and dominate with unique hero classes in Fusion Brawl!",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.fusionbrawl",
+    "width": 405,
+    "height": 720
+  },
+  {
+    "id": "petcollector",
+    "title": "Pet Collector Simulator",
+    "category": "Simulation",
+    "description": "Pet Collector - collect pets and complete levels. A fascinating 3D world awaits",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.petcollector",
+    "width": 900,
+    "height": 506
+  },
+  {
+    "id": "zombiesiege",
+    "title": "Zombie Castle Invasion",
+    "category": "Action",
+    "description": "Lead a necromancer, create zombies, and smash gates to unlock new worlds!",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.zombiesiege",
+    "width": 405,
+    "height": 720
+  },
+  {
+    "id": "idlearcadehunter",
+    "title": "Sword Island: Samurai",
+    "category": "Action",
+    "description": "Fast-paced combat! Master weapons, battle enemies, and rule Sword Island!",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.idlearcadehunter",
+    "width": 900,
+    "height": 506
+  },
+  {
+    "id": "snarelair",
+    "title": "Treasure Defense: Trap Tactics",
+    "category": "Strategy",
+    "description": "Place traps, thwart heroes. Ultimate strategy game awaits!",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxlimited.snarelair",
+    "width": 405,
+    "height": 720
+  },
+  {
+    "id": "taxigarage",
+    "title": "Taxi Garage",
+    "category": "Simulation",
+    "description": "Manage, fix, and fuel taxis in Taxi Garage. Build the ultimate service hub!",
+    "url": "https://play.google.com/store/apps/details?id=com.OoxLimited.TaxiGarage",
+    "width": 405,
+    "height": 720
+  },
+  {
+    "id": "hooligans",
+    "title": "Idle Hooligans: Club Fights",
+    "category": "Strategy",
+    "description": "Recruit goons, conquer cities, & battle rival clubs!",
+    "url": "https://play.google.com/store/apps/details?id=com.ooxcit.hooligans",
+    "width": 900,
+    "height": 506
+  }
+]

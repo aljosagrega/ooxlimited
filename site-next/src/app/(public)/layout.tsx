@@ -1,46 +1,103 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import "@fontsource/lilita-one/400.css";
+import "@fontsource-variable/nunito";
 import "./globals.css";
-import { getSiteSettings } from "@/lib/content";
+import "./home.css";
+import "./rush.css";
+import "./pages.css";
+import "./services.css";
+import { getMenus, getSiteSettings } from "@/lib/content";
+import { company } from "@/lib/company";
+import { SITE_URL } from "@/lib/siteUrl";
 import { organizationJsonLd, websiteJsonLd, renderJsonLd } from "@/lib/jsonLd";
 import ExtraScripts from "@/components/ExtraScripts";
 import CookieConsent from "@/components/CookieConsent";
+import Navigation, { Logo } from "@/components/arcade/Navigation";
 
 const settings = getSiteSettings();
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.SITE_URL || "https://ooxlimited.com"),
+  metadataBase: new URL(SITE_URL),
   title: { default: settings.title, template: "%s" },
   description: settings.tagline,
-  openGraph: {
-    siteName: settings.title,
-    locale: "en_US",
-    type: "website",
-    images: [{ url: "/og-default.png", width: 1200, height: 630 }],
-  },
+  robots: { index: true, follow: true, "max-image-preview": "large" },
+  openGraph: { siteName: settings.title, locale: "en_US", type: "website", images: ["/arcade/cover.webp"] },
   twitter: { card: "summary_large_image" },
 };
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   const s = getSiteSettings();
+  const menu = getMenus().main;
+  const items = menu.filter((m) => m.url !== "/contact-us/").map(({ url, label }) => ({ url, label }));
+  if (!items.some((i) => i.url === "/#games")) items.splice(1, 0, { url: "/#games", label: "Games" });
   return (
     <html lang="en-US">
-      {/* <FrozenBodyClass> sets the frozen page's class list on <body> via a
-          synchronous inline script before first paint; that runs ahead of
-          hydration, so the class is on <body> when React reconciles it. */}
-      <body suppressHydrationWarning>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: renderJsonLd(organizationJsonLd()) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: renderJsonLd(websiteJsonLd()) }}
-        />
-        {children}
-
-        {/* Loads Google Analytics only after the visitor accepts cookies. */}
-        <CookieConsent gaId={s.gaId || undefined} />
-
+      <body className="arcade">
+        {[organizationJsonLd(), websiteJsonLd()].map((node, i) => (
+          <script
+            key={i}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: renderJsonLd(node) }}
+          />
+        ))}
+        <a href="#content" className="skip">
+          Skip to content
+        </a>
+        <Navigation items={items} />
+        <main id="content">{children}</main>
+        <footer className="footer">
+          <div className="wrap">
+            <div className="footer-row">
+              <div className="footer-company">
+                <div className="footer-brand">
+                  <Logo />
+                  <div>
+                    <strong>{company.name}</strong>
+                    <span>{s.tagline}</span>
+                  </div>
+                </div>
+                <address>
+                  {company.address}
+                  <br />
+                  Reg. Number {company.registrationNumber}
+                  <br />
+                  <a className="mail" href={"mailto:" + company.email}>
+                    {company.email}
+                  </a>
+                </address>
+              </div>
+              <div>
+                {items.map((i) => (
+                  <Link key={i.url} href={i.url}>
+                    {i.label}
+                  </Link>
+                ))}
+              </div>
+              <div>
+                <Link href="/contact-us/">Contact us</Link>
+                <Link href="/newsletter/">Newsletter</Link>
+                <a href="https://play.google.com/store/apps/dev?id=5494676111427282329&hl=en">Google Play</a>
+              </div>
+              <div>
+                {s.socialLinks.map((link) => (
+                  <a key={link.href} href={link.href}>
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+            <div className="fine">
+              <span>
+                © {new Date().getFullYear()} {s.title}
+              </span>
+              <Link href="/privacy/">Privacy</Link>
+              <Link href="/terms-of-service/">Terms of service</Link>
+              <button data-oox-cookie-settings>Cookie settings</button>
+            </div>
+            <CookieConsent gaId={s.gaId || undefined} />
+          </div>
+        </footer>
         {s.headScripts?.trim() && <ExtraScripts html={s.headScripts} />}
       </body>
     </html>

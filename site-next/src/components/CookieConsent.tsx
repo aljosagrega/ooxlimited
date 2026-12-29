@@ -137,7 +137,7 @@ export default function CookieConsent({ gaId }: { gaId?: string }) {
   if (!open) return null;
 
   return (
-    <div className="oox-cc" role="dialog" aria-modal="false" aria-labelledby="oox-cc-title" aria-describedby="oox-cc-text">
+    <div className={reopened ? "oox-cc" : "oox-cc inline-consent"} role="dialog" aria-modal="false" aria-labelledby="oox-cc-title" aria-describedby="oox-cc-text">
       <style>{CSS}</style>
       <p id="oox-cc-title" className="oox-cc__title">We value your privacy</p>
       <p id="oox-cc-text" className="oox-cc__text">
@@ -177,6 +177,8 @@ const CSS = `
   font-size: 14px;
   line-height: 1.6;
 }
+.oox-cc:not(.inline-consent) { max-height: calc(100dvh - 32px); overflow-y: auto; }
+.oox-cc.inline-consent { position: static; margin-top: 22px; background: #24164c; max-width: 100%; }
 .oox-cc__title {
   margin: 0 0 6px;
   font-family: "Poppins", system-ui, sans-serif;

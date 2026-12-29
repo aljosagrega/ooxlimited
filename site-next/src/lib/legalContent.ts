@@ -11,6 +11,8 @@
  * public/app-ads.txt — keep the two in step when a network is added or dropped.
  */
 
+import { company } from "./company";
+
 export type LegalDoc = {
   /** <h1> and the base of the <title> */
   title: string;
@@ -21,10 +23,7 @@ export type LegalDoc = {
   html: string;
 };
 
-const COMPANY = "OOX Limited";
-const ADDRESS = "77 Lower Camden Street, Suite 7, Dublin 2, D02 XE80, Ireland";
-const REG_NO = "719529";
-const EMAIL = "admin@ooxcit.com";
+const { name: COMPANY, address: ADDRESS, registrationNumber: REG_NO, email: EMAIL } = company;
 const mail = `<a href="mailto:${EMAIL}">${EMAIL}</a>`;
 const ext = (href: string, label: string) =>
   `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
@@ -52,7 +51,7 @@ export const PRIVACY: LegalDoc = {
   title: "Privacy Policy",
   metaDescription:
     "How OOX Limited collects, uses and protects personal data across its website, mobile games and apps — and the rights you have under the GDPR and other privacy laws.",
-  updated: "7 October 2026",
+  updated: "29 December 2026",
   html: `
 <p>This Privacy Policy explains how ${COMPANY} (&ldquo;<strong>OOX</strong>&rdquo;, &ldquo;<strong>we</strong>&rdquo;, &ldquo;<strong>us</strong>&rdquo;) collects, uses, shares and protects personal data when you:</p>
 <ul>
@@ -222,7 +221,7 @@ export const TERMS: LegalDoc = {
   title: "Terms of Service",
   metaDescription:
     "The terms that apply when you download, play or use any game or app published by OOX Limited, or use the ooxlimited.com website.",
-  updated: "7 October 2026",
+  updated: "29 December 2026",
   html: `
 <p>These Terms of Service (the &ldquo;<strong>Terms</strong>&rdquo;) are an agreement between you and ${COMPANY} (&ldquo;<strong>OOX</strong>&rdquo;, &ldquo;<strong>we</strong>&rdquo;, &ldquo;<strong>us</strong>&rdquo;). They govern your use of every game and app we publish on the Apple App Store, Google Play or other platforms (the &ldquo;<strong>Apps</strong>&rdquo;), the website <a href="/">ooxlimited.com</a> (the &ldquo;<strong>Website</strong>&rdquo;), and any related content and features (together, the &ldquo;<strong>Services</strong>&rdquo;).</p>
 <p><strong>By downloading, installing, accessing or using the Services you agree to these Terms. If you do not agree, do not use the Services.</strong> Please also read our <a href="/privacy/">Privacy Policy</a>, which explains how we handle personal data.</p>

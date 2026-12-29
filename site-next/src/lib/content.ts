@@ -1,4 +1,6 @@
 import "server-only";
+import { company } from "./company";
+import { siteCopy } from "./siteCopy";
 import { readArray, readObject, writeData } from "./jsonStore";
 import type {
   Author, Menus, Page, Post, Redirect, Service, SiteSettings, TeamMember,
@@ -77,7 +79,7 @@ export function saveTeam(rows: TeamMember[]): void {
 /* ------------------------------------------------------------ services ---- */
 
 export function getServices(): Service[] {
-  return readArray<Service>("services").sort((a, b) => a.ord - b.ord);
+  return readArray<Service>("services").map(siteCopy).sort((a, b) => a.ord - b.ord);
 }
 export function getService(slug: string): Service | null {
   return getServices().find((s) => s.slug === slug) ?? null;
@@ -89,7 +91,7 @@ export function saveServices(rows: Service[]): void {
 /* --------------------------------------------------------------- pages ---- */
 
 export function getAllPages(): Page[] {
-  return readArray<Page>("pages");
+  return readArray<Page>("pages").map(siteCopy);
 }
 export function getPageByPath(path: string): Page | null {
   const norm = path === "/" ? "/" : path.endsWith("/") ? path : `${path}/`;
@@ -113,8 +115,8 @@ export function saveMenus(m: Menus): void {
 const SETTINGS_DEFAULTS: SiteSettings = {
   title: "OOX Limited",
   tagline: "Game & App Development Studio",
-  contactEmail: "info@ooxlimited.com",
-  contactRecipients: ["info@ooxlimited.com"],
+  contactEmail: company.email,
+  contactRecipients: [company.email],
   mailFromName: "OOX Limited",
   mailchimpListId: "",
   gaId: "",

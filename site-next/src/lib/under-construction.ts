@@ -3,9 +3,9 @@ import { normalize, redirectFor } from "./redirectTable";
 /**
  * Site-wide "under construction" switch. While true, the middleware answers every
  * public URL with the holding page below, except those in OPEN_PATHS; /admin and
- * /api keep working. To reopen the site: set to false and deploy.
+ * /api keep working. Set UNDER_CONSTRUCTION=true to show the holding page.
  */
-export const UNDER_CONSTRUCTION = true;
+export const UNDER_CONSTRUCTION = process.env.UNDER_CONSTRUCTION === "true";
 
 /** Served even while under construction: app stores and ad networks fetch these. */
 const OPEN_PATHS = new Set(["/privacy/", "/terms-of-service/", "/app-ads.txt"]);

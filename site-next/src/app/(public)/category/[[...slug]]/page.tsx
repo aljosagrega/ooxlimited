@@ -1,12 +1,10 @@
+import { archiveUrl, archiveDescription } from "@/lib/archive";
+import { archiveJsonLd, renderJsonLd } from "@/lib/jsonLd";
+import { SITE_URL } from "@/lib/siteUrl";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import FrozenView from "@/components/FrozenView";
-import FrozenBodyClass from "@/components/FrozenBodyClass";
-import ArchiveFilters from "@/components/ArchiveFilters";
-import { getFrozenByKey } from "@/lib/frozen";
-import { applyChromePatch } from "@/lib/chromePatch";
-import { renderArchive, ARCHIVE_PAGE_SIZE } from "@/lib/archiveRender";
-import { paginationHtml } from "@/lib/blogRender";
+import { Journal } from "@/components/arcade/Journal";
+import { BLOG_PAGE_SIZE } from "@/lib/blogRender";
 import { filterPosts, getCategory, listCategories } from "@/lib/taxonomy";
 import { getSiteSettings } from "@/lib/content";
 
@@ -22,7 +20,6 @@ import { getSiteSettings } from "@/lib/content";
  * Dynamic because it reads searchParams — deliberately kept to this one route
  * so the rest of the public site stays statically prerendered.
  */
-const SHELL_KEY = "blog";
 
 type Props = {
   params: Promise<{ slug?: string[] }>;
@@ -36,70 +33,62 @@ function slugOf(slug?: string[]): string | null {
   return slug && slug.length ? slug[0] : null;
 }
 
-export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
-  const base = slugOf((await params).slug);
-  const term = base ? getCategory(base) : null;
-  const q = String((await searchParams).q ?? "").trim();
-  const title = q
-    ? `Search: ${q}`
-    : term
-      ? `${term.name} — ${getSiteSettings().title}`
-      : `Blog — ${getSiteSettings().title}`;
-  return {
-    title,
-    // Filtered and searched views are near-duplicates of the archive; only the
-    // clean category pages should be indexed.
-    robots: q || asArray((await searchParams).cat).length ? { index: false, follow: true } : undefined,
-  };
-}
-
-export default async function CategoryArchive({ params, searchParams }: Props) {
+async function archiveData({ params, searchParams }: Props) {
   const sp = await searchParams;
-  const base = slugOf((await params).slug);
+  const slugs = (await params).slug;
+  const base = slugOf(slugs);
   const term = base ? getCategory(base) : null;
-  if (base && !term) notFound();
-
+  if ((base && !term) || (slugs?.length ?? 0) > 1) notFound();
   const cats = [...new Set([...(term ? [term.slug] : []), ...asArray(sp.cat)])].filter((s) =>
     listCategories().some((c) => c.slug === s),
   );
   const q = String(sp.q ?? "").trim();
-  const page = Math.max(1, parseInt(String(sp.page ?? "1"), 10) || 1);
+  const filtered = !!q || asArray(sp.cat).length > 0;
+  const posts = filterPosts({ cats, q });
+  const count = Math.max(1, Math.ceil(posts.length / BLOG_PAGE_SIZE));
+  const page = Math.min(count, Math.max(1, parseInt(String(sp.page ?? "1"), 10) || 1));
+  const canonical = archiveUrl(page, term?.slug);
+  const title = q ? "Results for “" + q + "”" : (term?.name ?? "All posts");
+  return { term, cats, q, filtered, posts, page, canonical, title };
+}
 
-  const all = filterPosts({ cats, q });
-  const totalPages = Math.max(1, Math.ceil(all.length / ARCHIVE_PAGE_SIZE));
-  const posts = all.slice((page - 1) * ARCHIVE_PAGE_SIZE, page * ARCHIVE_PAGE_SIZE);
-
-  const frozen = getFrozenByKey(SHELL_KEY, "/blog/");
-  if (!frozen) throw new Error("frozen blog shell unavailable for the category archive");
-
-  // keep the current filters when paging
-  const pageHref = (n: number) => {
-    const p = new URLSearchParams();
-    for (const c of asArray(sp.cat)) p.append("cat", c);
-    if (q) p.set("q", q);
-    if (n > 1) p.set("page", String(n));
-    const qs = p.toString();
-    return `/category/${term ? `${term.slug}/` : ""}${qs ? `?${qs}` : ""}`;
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const { term, page, posts, filtered, canonical, title: label } = await archiveData(props);
+  const title = [label, page > 1 ? "Page " + page : "", getSiteSettings().title].filter(Boolean).join(" | ");
+  const description = archiveDescription(posts, page, term?.name);
+  const indexable = !!term && !filtered;
+  return {
+    title,
+    description,
+    alternates: filtered ? undefined : { canonical: SITE_URL + canonical },
+    robots: indexable
+      ? { index: true, follow: true, "max-image-preview": "large" }
+      : { index: false, follow: true },
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      images: ["/arcade/journal.webp"],
+      url: SITE_URL + canonical,
+    },
+    twitter: { title, description, card: "summary_large_image", images: ["/arcade/journal.webp"] },
   };
+}
 
-  const heading = q ? `Results for “${q}”` : term ? term.name : "All posts";
-
-  const body = renderArchive(applyChromePatch(frozen.bodyHtml), {
-    posts,
-    page,
-    totalPages,
-    heading,
-    q,
-    activeCats: cats,
-    pageHref,
-    paginationHtml,
-  });
-
+export default async function CategoryArchive(props: Props) {
+  const { term, cats, q, filtered, posts, page, canonical, title } = await archiveData(props);
   return (
     <>
-      <FrozenBodyClass className={frozen.bodyClass} lang={frozen.lang} />
-      <FrozenView frozenKey={SHELL_KEY} patchedBody={body} />
-      <ArchiveFilters />
+      {term &&
+        !filtered &&
+        archiveJsonLd(canonical, posts, page, term.name).map((node, i) => (
+          <script
+            key={i}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: renderJsonLd(node) }}
+          />
+        ))}
+      <Journal archive posts={posts} cats={cats} q={q} title={title} page={page} />
     </>
   );
 }

@@ -1,0 +1,14 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="rim" x2="0.45" y2="1"><stop stop-color="#fffada"/><stop offset=".27" stop-color="#fff675"/><stop offset=".52" stop-color="#ffd41a"/><stop offset=".82" stop-color="#ffab05"/><stop offset="1" stop-color="#ffef41"/></linearGradient>
+  <linearGradient id="gold" x2=".3" y2="1"><stop stop-color="#ff9305"/><stop offset="1" stop-color="#ffcf0d"/></linearGradient>
+  <linearGradient id="edge" x2="0" y2="1"><stop stop-color="#ffcd00"/><stop offset=".6" stop-color="#ff9f00"/><stop offset="1" stop-color="#e15300"/></linearGradient>
+  <path id="star" d="m46 23q2-4 5 0l6 13 15 2q5 1 2 5L63 54l3 15q0 4-5 2l-13-7-14 7q-4 2-4-3l3-14-11-11q-3-4 2-5l15-2Z"/>
+ </defs>
+ <ellipse cx="53" cy="53" rx="42" ry="45" fill="url(#edge)" stroke="#ffad09" stroke-width="2"/>
+ <ellipse cx="48" cy="47" rx="41" ry="44" fill="url(#rim)" stroke="#ffeb65" stroke-width="2"/>
+ <ellipse cx="48" cy="48" rx="32" ry="35" fill="url(#gold)" stroke="#fff780" stroke-width="2"/>
+ <path d="M17 46a31.5 34 0 0 1 62-4 34 36 0 0 0-62 4" fill="#ed7800"/>
+ <use href="#star" y="4" fill="#e97800"/><use href="#star" fill="url(#rim)" stroke="#fff084" stroke-width="1.6"/>
+ <path d="M19 15 22 2l4 12 13 3-13 3-3 13-4-13-12-3Z" fill="#fff"/>
+</svg>

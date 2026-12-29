@@ -1,0 +1,347 @@
+.rush-popup {
+  max-width: min(92vw, 460px);
+  max-height: 94dvh;
+  background: #260b64 url("/arcade/rush.webp") center/cover;
+  border: 3px solid #b384ff;
+  box-shadow:
+    0 6px 0 #6830c4,
+    0 14px 44px #09002f88;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.rush-popup .close {
+  z-index: 5;
+}
+.rush-popup::backdrop {
+  background: #11042bcc;
+  backdrop-filter: blur(5px);
+}
+.rush-summary {
+  text-align: center;
+  overflow: hidden;
+  padding: 30px 5% 5%;
+  background: linear-gradient(0deg, #2c0b70aa, transparent 60%);
+}
+.pug-stage {
+  position: relative;
+  isolation: isolate;
+  margin: auto;
+  width: min(98%, 54dvh);
+}
+.pug-stage img {
+  position: relative;
+  animation: pug-jump 0.58s cubic-bezier(0.2, 0.95, 0.32, 1.35) both;
+  transform-origin: 50% 100%;
+  width: 100%;
+  filter: drop-shadow(0 4px 3px #38126377);
+}
+.rush-rays {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 165%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background:
+    repeating-conic-gradient(#ffa94d77 0deg 10deg, transparent 11deg 23deg),
+    radial-gradient(#fff292 0%, #f741ce80 33%, transparent 68%);
+  mask-image: radial-gradient(black 16%, transparent 69%);
+  animation: turn-rays 28s linear infinite;
+}
+.pug-stage i {
+  position: absolute;
+  left: 50%;
+  top: 70%;
+  width: 10px;
+  height: 16px;
+  background: #ffd836;
+  border-radius: 3px;
+  rotate: calc(var(--i) * 22.5deg);
+  animation: scatter 1.05s ease-out both;
+  animation-delay: calc(var(--i) * 18ms);
+}
+.pug-stage i:nth-child(2n) {
+  background: #61fff8;
+  border-radius: 50%;
+}
+.pug-stage i:nth-child(3n) {
+  background: #ff7aae;
+}
+@keyframes scatter {
+  from {
+    transform: translateY(-24px);
+  }
+  to {
+    transform: translateY(-260px) rotate(280deg);
+    opacity: 0;
+  }
+}
+@keyframes turn-rays {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pug-jump {
+  from {
+    opacity: 0;
+    transform: translateY(45%) scale(0.52) rotate(-8deg);
+  }
+}
+.rush-card {
+  position: relative;
+  margin-top: -6%;
+  background: linear-gradient(155deg, #5922be, #2a0c65);
+  box-shadow:
+    inset 0 3px #ffffff26,
+    0 7px #18034270;
+  padding: 40px 20px 31px;
+  border-radius: 25px;
+  border: 2px solid #9963ef;
+}
+.rush-ribbon {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  display: flex;
+  white-space: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border-radius: 14px;
+  background: linear-gradient(#ff7791, #ed3271);
+  border: 2px solid #ffa4bc;
+  box-shadow: 0 4px #941355;
+  font-size: 16px;
+  font-weight: 1000;
+  line-height: 1.2;
+  text-shadow: 0 2px #99255e;
+}
+.rush-card .display {
+  font-size: clamp(36px, 11.3vw, 56px);
+}
+.rush-card h2 span,
+.rush-card b {
+  color: var(--yellow);
+}
+.rush-card p {
+  font-size: 16px;
+  line-height: 1.45;
+  max-width: 34ch;
+  margin: 15px auto 20px;
+}
+.rush-card .btn {
+  min-width: 70%;
+}
+.rush-hud,
+.rush-hud > div,
+.rush-status,
+.rush-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rush-hud {
+  padding: 14px 71px 12px 14px;
+  gap: 5px;
+}
+.rush-hud > div {
+  gap: 6px;
+  font: 400 clamp(19px, 5vw, 26px)/1 var(--title);
+  text-shadow: 0 3px #110828;
+}
+.rush-hud .coin {
+  width: 31px;
+  height: 31px;
+}
+.rush-hud b {
+  font-weight: 400;
+  color: var(--yellow);
+}
+.rush-hud .hurry {
+  color: #ff9ab8;
+}
+.rush-time {
+  margin: 0 5%;
+  height: 9px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #130533;
+  box-shadow: 0 1px 2px #d797ff88;
+}
+.rush-time div {
+  height: 100%;
+  background: linear-gradient(#fff77b, #ffb000);
+  transform-origin: left;
+  border-radius: 20px;
+}
+.rush-status {
+  padding: 13px 5% 4px;
+  font-size: 15px;
+  font-weight: 900;
+}
+.rush-status strong {
+  animation: pop 0.22s;
+  color: #ffe966;
+  font-weight: 1000;
+}
+.board {
+  position: relative;
+  margin: 3% auto;
+  width: 94%;
+  height: clamp(212px, calc(92dvh - 200px), 410px);
+  cursor: crosshair;
+  touch-action: none;
+  border-radius: 20px;
+  -webkit-tap-highlight-color: transparent;
+}
+.rush-trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.8;
+}
+.rush-target {
+  position: absolute;
+  width: 24%;
+  height: 24%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+.rush-target.collected {
+  pointer-events: none;
+}
+.rush-target .coin,
+.rush-target .rush-gem {
+  display: block;
+  width: clamp(44px, min(17vw, 14dvh), 76px);
+  aspect-ratio: 1;
+  height: auto;
+  filter: drop-shadow(0 4px 4px #350859) drop-shadow(0 0 8px #ffe00099);
+  animation: loot-in 0.2s cubic-bezier(0.2, 0.85, 0.3, 1.4);
+}
+.rush-target .rush-gem {
+  filter: drop-shadow(0 0 9px #ff51da);
+}
+.rush-gem {
+  background: url("/arcade/gem.svg") center/contain no-repeat;
+}
+.rush-target:hover {
+  scale: 1.06;
+}
+.rush-points {
+  color: #fffab8;
+  text-shadow: 0 3px #731767;
+  font: 400 36px var(--title);
+  animation: points 0.5s both;
+}
+.rush-points::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow:
+    0 -30px gold,
+    25px 18px #fff,
+    -23px 20px gold,
+    -29px -15px #fff,
+    25px -18px #fff;
+}
+@keyframes points {
+  from {
+    opacity: 1;
+    transform: scale(0.65);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-30px) scale(1.3);
+  }
+}
+@keyframes loot-in {
+  from {
+    transform: scale(0.4) rotate(-24deg);
+  }
+}
+.rush-hint {
+  width: fit-content;
+  margin: 8px auto 16px;
+  background: #17062bdb;
+  font-size: 14px;
+  line-height: 1.3;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+.rush-hint .rush-gem {
+  width: 24px;
+  height: 24px;
+}
+@media (max-height: 510px) and (min-width: 510px) {
+  .rush-popup {
+    max-width: min(94vw, 700px);
+  }
+  .rush-summary {
+    display: flex;
+    align-items: center;
+    padding: 22px 22px 20px 8px;
+  }
+  .pug-stage {
+    width: 42%;
+  }
+  .rush-card {
+    width: 58%;
+    margin: 0;
+    padding: 28px 10px 22px;
+  }
+  .rush-card .display {
+    font-size: 34px;
+  }
+  .rush-card p {
+    margin: 10px auto;
+    font-size: 15px;
+  }
+  .rush-card .btn {
+    min-height: 43px;
+  }
+  .rush-hint {
+    display: none;
+  }
+  .rush-status {
+    padding: 4px 5%;
+  }
+  .rush-hud {
+    padding-block: 6px;
+  }
+  .rush-popup .close {
+    top: 6px;
+  }
+  .board {
+    height: max(180px, calc(92dvh - 109px));
+    margin: 3px auto;
+    width: min(96%, 100dvh);
+  }
+  .rush-target .coin,
+  .rush-target .rush-gem {
+    width: clamp(42px, 12dvh, 58px);
+  }
+}
+@media (max-width: 365px) {
+  .rush-card {
+    padding: 32px 10px 25px;
+  }
+  .rush-status {
+    font-size: 13px;
+  }
+  .rush-hud {
+    padding-right: 64px;
+  }
+}
