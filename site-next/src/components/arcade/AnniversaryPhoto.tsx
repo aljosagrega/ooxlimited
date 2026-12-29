@@ -4,17 +4,17 @@ import Image from "next/image";
 import { Maximize2, ZoomIn, ZoomOut } from "lucide-react";
 import { useRef, useState } from "react";
 import Dialog from "./Dialog";
+import Artwork from "./Artwork";
 
 const photo = {
   src: "/arcade/studio/anniversary-2026.webp",
   width: 1536,
   height: 1024,
-  unoptimized: true,
 };
 const description = "The OOX Limited team gathered outdoors for the studio’s fifth anniversary in 2026";
 
 export default function AnniversaryPhoto() {
-  const [open, setOpen] = useState(false);
+  const [preview, setPreview] = useState("");
   const [zoomed, setZoomed] = useState(false);
   const viewport = useRef<HTMLDivElement>(null);
 
@@ -36,19 +36,20 @@ export default function AnniversaryPhoto() {
         <button
           aria-label="Enlarge the fifth anniversary team photo"
           aria-haspopup="dialog"
-          onClick={() => {
+          onClick={(event) => {
             setZoomed(false);
-            setOpen(true);
+            // Reuse the decoded preview while the full-size photo downloads.
+            setPreview(event.currentTarget.querySelector("img")?.currentSrc || photo.src);
           }}
         >
-          <Image {...photo} alt={description} />
+          <Artwork {...photo} mobile alt={description} />
           <span>
             OOX Limited · Five years together <Maximize2 size={19} />
           </span>
         </button>
       </figure>
-      {open && (
-        <Dialog className="photo-dialog" close={() => setOpen(false)}>
+      {preview && (
+        <Dialog className="photo-dialog" close={() => setPreview("")}>
           <h2 id="popup-title" className="sr">
             Fifth anniversary team photo
           </h2>
@@ -62,7 +63,13 @@ export default function AnniversaryPhoto() {
             role="region"
             aria-label="Team photo"
           >
-            <Image {...photo} alt={description} loading="eager" />
+            <Image
+              {...photo}
+              alt={description}
+              unoptimized
+              loading="eager"
+              style={{ background: `url("${preview}") center / contain no-repeat` }}
+            />
           </div>
         </Dialog>
       )}

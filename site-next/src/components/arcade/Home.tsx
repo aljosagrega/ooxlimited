@@ -1,15 +1,16 @@
 import Link from "next/link";
-import Image from "next/image";
+import StudioImage from "./StudioImage";
 import { ArrowRight, ArrowUpRight, Box, CodeXml, Smartphone } from "lucide-react";
 import Hero from "./Hero";
 import Games from "./Games";
-import { copyFor, studioImage } from "@/lib/studioContent";
+import { copyFor } from "@/lib/studioContent";
+import Artwork from "./Artwork";
 import { getTeam } from "@/lib/content";
 
 export function ContactCallout() {
   return (
     <div className="wrap callout with-art">
-      <Image src="/arcade/services/idea.webp" alt="" width={762} height={508} unoptimized />
+      <Artwork src="/arcade/services/idea.webp" alt="" width={762} height={508} />
       <div>
         <h2 className="display">Have a game idea?</h2>
         <p>Tell us what players do on their first turn. We’ll help you build it.</p>
@@ -91,7 +92,14 @@ export default function Home() {
         <div className="portraits">
           {team.map((t) => (
             <Link key={t.slug} href={"/team/" + t.slug + "/"}>
-              <Image alt={t.name} width={220} height={260} unoptimized src={studioImage(t.photo!.url)} />
+              <StudioImage
+                thumbnail
+                alt={t.name}
+                width={220}
+                height={260}
+                sizes="(max-width: 600px) 40vw, 220px"
+                src={t.photo?.url || "/arcade/logo.png"}
+              />
             </Link>
           ))}
         </div>

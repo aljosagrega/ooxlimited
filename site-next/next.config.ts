@@ -40,6 +40,10 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/arcade/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }],
+      },
+      {
         // Frozen theme/plugin assets + content images — hashed by ?ver=, safe to cache hard.
         source: "/wp-content/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],

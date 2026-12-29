@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
+import { preload } from "react-dom";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Gamepad2 } from "lucide-react";
 import Dialog from "./Dialog";
-
+import Artwork from "./Artwork";
 import CoinRush from "./CoinRush";
 
 export default function Hero({ welcome, quest }: { welcome: string; quest: string }) {
@@ -16,7 +16,7 @@ export default function Hero({ welcome, quest }: { welcome: string; quest: strin
   return (
     <section className="hero" aria-label="Welcome to OOX Limited">
       <div className="landscape">
-        <Image src="/arcade/islands.webp" alt="" fill unoptimized fetchPriority="high" loading="eager" />
+        <Artwork src="/arcade/islands.webp" alt="" mobile fill fetchPriority="high" loading="eager" />
         {[0, 1, 2].map((i) => (
           <button
             key={i}
@@ -25,6 +25,10 @@ export default function Hero({ welcome, quest }: { welcome: string; quest: strin
             aria-label={"Collect coin " + (i + 1)}
             disabled={found.includes(i)}
             onClick={() => {
+              if (!found.length) {
+                preload("/arcade/pug.webp", { as: "image" });
+                preload("/arcade/rush.webp", { as: "image" });
+              }
               setFound([...found, i]);
               if (found.length === 2) setOpen(true);
             }}

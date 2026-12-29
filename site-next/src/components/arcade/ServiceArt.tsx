@@ -4,6 +4,7 @@ import { ArrowDown, ArrowLeft, ArrowUpRight } from "lucide-react";
 import { getServices } from "@/lib/content";
 import { serviceArt } from "@/lib/serviceArt";
 import type { Service } from "@/lib/types";
+import Artwork, { artworkSrc } from "./Artwork";
 
 export function ServiceBanner({ service, intro }: { service?: Service; intro?: string }) {
   const title = service?.title ?? "Game development services";
@@ -34,10 +35,9 @@ export function ServiceBanner({ service, intro }: { service?: Service; intro?: s
           )}
         </div>
         <figure className="art-print">
-          <Image
+          <Artwork
             src={cover.src}
             alt={cover.alt}
-            unoptimized
             width={762}
             height={508}
             loading="eager"
@@ -77,6 +77,11 @@ export function ServiceLinks({ current }: { current?: string }) {
         {list.map((s) => (
           <Link key={s.slug} href={"/service/" + s.slug + "/"}>
             <picture>
+              <source
+                type="image/avif"
+                media="(max-width: 620px), (min-resolution: 2dppx)"
+                srcSet={artworkSrc(serviceArt(s.slug).src)}
+              />
               <source media="(max-width: 620px), (min-resolution: 2dppx)" srcSet={serviceArt(s.slug).src} />
               <Image src={serviceArt(s.slug, true).src} unoptimized alt="" width={360} height={240} />
             </picture>

@@ -6,6 +6,22 @@ import type { CSSProperties, PointerEvent } from "react";
 import { Pause, Play, RotateCcw, Timer, Trophy } from "lucide-react";
 import { duration, initialRound, play, swept, trail, trailCount, type Point } from "@/lib/coinRush";
 
+function TimeBar({ elapsed }: { elapsed: number }) {
+  // Remount on resume and let the compositor interpolate between clock ticks.
+  const [offset] = useState(elapsed);
+  return (
+    <div className="rush-time">
+      <div
+        style={{
+          animationDuration: duration + "ms",
+          animationDelay: -offset + "ms",
+          transform: "scaleX(" + (1 - elapsed / duration) + ")",
+        }}
+      />
+    </div>
+  );
+}
+
 export default function CoinRush({ best, setBest }: { best: number; setBest: (score: number) => void }) {
   const [round, dispatch] = useReducer(play, initialRound);
   const { phase, score, hits, wave, cleared, multiplier, elapsed } = round;
@@ -26,16 +42,23 @@ export default function CoinRush({ best, setBest }: { best: number; setBest: (sc
       return;
     }
     board.current?.focus({ preventScroll: true });
-    const tick = window.setInterval(() => dispatch({ type: "tick", now: performance.now() }), 50);
     function hide() {
       if (document.hidden) dispatch({ type: "pause", now: performance.now() });
     }
     document.addEventListener("visibilitychange", hide);
-    return () => {
-      window.clearInterval(tick);
-      document.removeEventListener("visibilitychange", hide);
-    };
+    return () => document.removeEventListener("visibilitychange", hide);
   }, [playing, phase]);
+
+  useEffect(() => {
+    if (!playing) return;
+    // Grabs already advance the clock. Wake only when a second or trail expires.
+    const delay = Math.min(1000 - (elapsed % 1000), round.waveEnd - elapsed, duration - elapsed);
+    const timer = window.setTimeout(
+      () => dispatch({ type: "tick", now: performance.now() }),
+      Math.max(1, Math.ceil(round.last + delay - performance.now())),
+    );
+    return () => window.clearTimeout(timer);
+  }, [playing, elapsed, round.last, round.waveEnd]);
 
   useEffect(() => {
     if (finished && score > best) setBest(score);
@@ -99,9 +122,7 @@ export default function CoinRush({ best, setBest }: { best: number; setBest: (sc
               {remaining}s
             </div>
           </div>
-          <div className="rush-time">
-            <div style={{ transform: "scaleX(" + (1 - elapsed / duration) + ")" }} />
-          </div>
+          <TimeBar elapsed={elapsed} />
           <div className="rush-status">
             <span>Trail {wave + 1}</span>
             <strong key={wave}>

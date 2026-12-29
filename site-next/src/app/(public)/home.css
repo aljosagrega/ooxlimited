@@ -165,6 +165,7 @@
   opacity: 0;
 }
 .find:disabled {
+  animation: none;
   background: none;
   pointer-events: none;
 }
@@ -242,6 +243,7 @@
   scroll-margin-top: 28px;
 }
 .cards {
+  overscroll-behavior-x: contain;
   --cols: 7;
   --gap: clamp(14px, 1.7vw, 28px);
   list-style: none;

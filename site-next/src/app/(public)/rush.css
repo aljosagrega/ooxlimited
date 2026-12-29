@@ -176,6 +176,15 @@
   background: linear-gradient(#fff77b, #ffb000);
   transform-origin: left;
   border-radius: 20px;
+  animation: rush-countdown linear both;
+}
+@keyframes rush-countdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
 }
 .rush-status {
   padding: 13px 5% 4px;

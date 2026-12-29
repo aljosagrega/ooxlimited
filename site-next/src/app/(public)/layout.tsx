@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import "@fontsource/lilita-one/400.css";
+import localFont from "next/font/local";
+import "@fontsource/lilita-one/latin-ext-400.css";
+import "@fontsource/lilita-one/extra-400.css";
 import "@fontsource-variable/nunito";
 import "./globals.css";
 import "./home.css";
@@ -14,6 +16,22 @@ import { organizationJsonLd, websiteJsonLd, renderJsonLd } from "@/lib/jsonLd";
 import ExtraScripts from "@/components/ExtraScripts";
 import CookieConsent from "@/components/CookieConsent";
 import Navigation, { Logo, MenuLinks } from "@/components/arcade/Navigation";
+
+// Preload just the two Latin files. Fontsource supplies the remaining glyphs on demand.
+const titleFont = localFont({
+  src: "../../../node_modules/@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff2",
+  weight: "400",
+  variable: "--font-lilita",
+  fallback: ["Lilita One"],
+  adjustFontFallback: false,
+});
+const bodyFont = localFont({
+  src: "../../../node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2",
+  weight: "200 1000",
+  variable: "--font-nunito",
+  fallback: ["Nunito Variable"],
+  adjustFontFallback: false,
+});
 
 const settings = getSiteSettings();
 
@@ -32,7 +50,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
   const items = menu.filter((m) => m.url !== "/contact-us/").map(({ url, label }) => ({ url, label }));
   if (!items.some((i) => i.url === "/#games")) items.splice(1, 0, { url: "/#games", label: "Games" });
   return (
-    <html lang="en-US">
+    <html lang="en-US" data-scroll-behavior="smooth" className={titleFont.variable + " " + bodyFont.variable}>
       <body className="arcade">
         {[organizationJsonLd(), websiteJsonLd()].map((node, i) => (
           <script

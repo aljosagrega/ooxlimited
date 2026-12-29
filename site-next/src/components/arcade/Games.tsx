@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Dice5, Grid2X2, Search, X } from "lucide-react";
 import Image from "next/image";
 import games from "@/data/games.json";
+import Artwork from "./Artwork";
 import Dialog from "./Dialog";
 
 type Game = (typeof games)[number];
@@ -121,8 +122,8 @@ export default function Games() {
         {filtered.map((item, i) => (
           <li key={item.id} id={"game-" + item.id}>
             <button aria-haspopup="dialog" onClick={() => setGame(item)}>
-              <Image
-                unoptimized
+              <Artwork
+                fetchPriority="low"
                 src={"/arcade/games/" + item.id + ".webp"}
                 width="384"
                 height="384"
@@ -159,6 +160,7 @@ export default function Games() {
           <figure className="preview">
             <Image
               unoptimized
+              loading="eager"
               src={"/arcade/games/" + game.id + "-screen.webp"}
               width={game.width}
               height={game.height}

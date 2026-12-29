@@ -1,10 +1,11 @@
-import Image from "next/image";
+import StudioImage from "./StudioImage";
 import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowUpRight, Mail, Trophy } from "lucide-react";
 import { getTeam } from "@/lib/content";
 import { company } from "@/lib/company";
 import { studioQuestions } from "@/lib/studioQuestions";
-import { copyFor, serviceCopy, studioImage, textContent } from "@/lib/studioContent";
+import { copyFor, serviceCopy, textContent } from "@/lib/studioContent";
+import Artwork from "./Artwork";
 import type { Service, TeamMember } from "@/lib/types";
 import { ContactCallout, Platforms } from "./Home";
 import AnniversaryPhoto from "./AnniversaryPhoto";
@@ -34,12 +35,11 @@ export function PageIntro({ title, children, art }: IntroProps) {
         </div>
         {art && (
           <figure className="art-print">
-            <Image
+            <Artwork
               src={`/arcade/${art}.webp`}
               alt={introArt[art]}
               width={1280}
               height={640}
-              unoptimized
               loading="eager"
               fetchPriority="high"
             />
@@ -85,7 +85,7 @@ export function About() {
         <div className="story-intro">
           <h2 className="display">Our story</h2>
           <p>{copy(4)}</p>
-          <Image width={1024} height={576} unoptimized src="/arcade/cover.webp" alt="OOX game characters" />
+          <Artwork width={1024} height={576} src="/arcade/cover.webp" alt="OOX game characters" />
           <Link className="btn" href="/game-development-team/">
             Meet the team <ArrowUpRight />
           </Link>
@@ -173,10 +173,11 @@ export function Team() {
       <section className="wrap team section">
         {getTeam().map((m, i) => (
           <Link key={m.slug} href={"/team/" + m.slug + "/"}>
-            <Image
-              unoptimized
+            <StudioImage
+              thumbnail
+              sizes="(max-width: 600px) 44vw, (max-width: 1020px) 28vw, 300px"
               loading={i < 4 ? "eager" : "lazy"}
-              src={studioImage(m.photo?.url || "/arcade/logo.png")}
+              src={m.photo?.url || "/arcade/logo.png"}
               width={480}
               height={520}
               alt={m.name}
@@ -199,12 +200,12 @@ export function Profile({ member }: { member: TeamMember & { teamDirty?: boolean
     <>
       <div className="wrap profile section">
         <div>
-          <Image
-            unoptimized
+          <StudioImage
+            sizes="(max-width: 460px) 90vw, 440px"
             loading="eager"
             width={480}
             height={560}
-            src={studioImage(member.photo?.url || "/arcade/logo.png")}
+            src={member.photo?.url || "/arcade/logo.png"}
             alt={member.name}
           />
           <Link href="/game-development-team/" className="plain">
@@ -255,11 +256,10 @@ export function Contact({ newsletter = false }: { newsletter?: boolean }) {
         <div>
           {!newsletter && (
             <figure className="art-print">
-              <Image
+              <Artwork
                 src="/arcade/contact.webp"
                 width={1280}
                 height={610}
-                unoptimized
                 loading="eager"
                 fetchPriority="high"
                 alt="Duck and Sprout delivering a letter on a paper plane above the OOX islands"

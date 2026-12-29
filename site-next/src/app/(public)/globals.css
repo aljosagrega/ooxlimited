@@ -4,7 +4,7 @@
   --line: #ffffff26;
   --muted: #d2c9ed;
   --yellow: #ffdb46;
-  --title: "Lilita One", "Nunito Variable", sans-serif;
+  --title: var(--font-lilita), var(--font-nunito), sans-serif;
   --wrap: min(86%, 1320px);
 }
 html {
@@ -18,7 +18,7 @@ body.arcade {
   color: white;
   background: var(--ink);
   font:
-    600 17px/1.58 "Nunito Variable",
+    600 17px/1.58 var(--font-nunito),
     system-ui,
     sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -74,6 +74,9 @@ body.arcade {
 }
 .arcade :where(img) {
   height: auto;
+}
+.artwork {
+  display: contents;
 }
 .arcade :focus-visible {
   outline: 3px solid #4ae6ff;

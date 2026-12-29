@@ -1,10 +1,10 @@
 import Link from "next/link";
-import Image from "next/image";
+import StudioImage from "./StudioImage";
 import { ArrowLeft, ArrowRight, Search } from "lucide-react";
 import type { Post } from "@/lib/types";
 import { postAuthorName } from "@/lib/content";
 import { categoryHref, listCategories } from "@/lib/taxonomy";
-import { articleContent, studioImage, textContent } from "@/lib/studioContent";
+import { articleContent, textContent } from "@/lib/studioContent";
 import { BLOG_PAGE_SIZE } from "@/lib/blogRender";
 import { archiveUrl, pagePosts } from "@/lib/archive";
 import { PageIntro } from "./Studio";
@@ -93,13 +93,14 @@ export function Journal({
         <div className="posts">
           {pagePosts(posts, page).map((post, i) => (
             <Link key={post.slug} href={"/" + post.slug + "/"}>
-              <Image
-                unoptimized
+              <StudioImage
+                thumbnail
+                sizes="(max-width: 620px) 90vw, (max-width: 1020px) 44vw, 420px"
                 loading={i < 3 ? "eager" : "lazy"}
                 alt={post.featuredImage?.alt || ""}
                 width={720}
                 height={405}
-                src={studioImage(post.featuredImage?.url || "/arcade/cover.webp")}
+                src={post.featuredImage?.url || "/arcade/cover.webp"}
               />
               <time dateTime={post.date}>{date(post.date)}</time>
               <h2>{post.title}</h2>
@@ -147,12 +148,12 @@ export function Article({ post }: { post: Post }) {
           {postAuthorName(post) || "OOX Limited"} · <time dateTime={post.date}>{date(post.date)}</time>
         </p>
         {post.featuredImage && (
-          <Image
-            unoptimized
+          <StudioImage
+            sizes="(max-width: 900px) 90vw, 840px"
             loading="eager"
             width={1000}
             height={560}
-            src={studioImage(post.featuredImage.url)}
+            src={post.featuredImage.url}
             alt={post.featuredImage.alt || ""}
           />
         )}
