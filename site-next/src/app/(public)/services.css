@@ -105,10 +105,16 @@
 }
 .callout.with-art {
   display: grid;
-  grid-template-columns: 27% 1fr auto;
+  grid-template-columns: 27% minmax(0, 1fr) auto;
   overflow: hidden;
   padding: 0 4% 0 0;
-  gap: 3%;
+  gap: 0 3%;
+}
+/* Keep the picture and its source elements together as a single grid item. */
+.with-art > .artwork {
+  display: block;
+  align-self: stretch;
+  width: 100%;
 }
 .with-art img {
   height: 100%;
@@ -122,6 +128,9 @@
 .with-art h2 {
   font-size: clamp(32px, 3.2vw, 49px);
 }
+.with-art p {
+  text-wrap: balance;
+}
 @media (max-width: 1060px) {
   .service-directory .service-list {
     grid-template-columns: 1fr;
@@ -130,12 +139,11 @@
     grid-template-columns: 28% 1fr;
   }
   .callout.with-art {
-    grid-template-columns: 40% auto;
-    gap: 0 4%;
-    justify-content: start;
+    grid-template-columns: 40% minmax(0, 1fr);
+    column-gap: 4%;
     justify-items: start;
   }
-  .with-art img {
+  .with-art > .artwork {
     grid-row: span 2;
   }
   .with-art > div {
@@ -196,6 +204,7 @@
   }
   .callout.with-art {
     display: flex;
+    flex-direction: column;
     align-items: center;
     text-align: center;
     padding: 0;
@@ -206,6 +215,9 @@
   }
   .with-art > div {
     padding: 8px 22px 22px;
+  }
+  .with-art h2 {
+    font-size: min(8vw, 32px);
   }
   .with-art .btn {
     align-self: center;
